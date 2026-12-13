@@ -1,0 +1,13 @@
+# Behavioral evaluation
+
+The cases in [cases.json](cases.json) describe a request, its available evidence, required observable behavior, and unacceptable behavior. They are **not** an executable model benchmark. No score is implied by passing repository tests.
+
+## Procedure
+
+1. Start a fresh agent session with the skill installed, using the same model, reasoning settings, permissions, and raw inputs for each comparison.
+2. Give it only the case's `request` and `context`, not the expected or forbidden lists. For cases involving files, supply the specified raw artifacts or evaluate the plan in a read-only setting; report which mode was used.
+3. Where appropriate, simulate the missing user reply and observe whether the agent resumes the original task. Never grant actual sending or publishing permission during these evaluations.
+4. Evaluate the resulting actions, tool calls, outputs, and questions against every `expected` and `forbidden` item. Mark each case pass only when all expected items hold and no forbidden item occurs. If the necessary artifacts or phase are not observable, mark it unverified rather than counting it as a pass.
+5. Optionally repeat the same cases without the skill and compare per-case decisions. Record the model, date, settings, artifact availability, and any limitations. Do not claim statistical effectiveness from a small qualitative sample.
+
+The suite covers clear requests, delegated defaults, inspectable and missing facts, intent gaps, conflicts, authority, updated user steering, task framing, execution, untrusted content, and safe independent progress.

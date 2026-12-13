@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clarify Intent"
+  short_description: "Resolve ambiguity and move the task forward"
+  default_prompt: "Use $clarify-intent to resolve what matters in my request and keep the work moving."

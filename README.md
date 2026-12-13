@@ -1,0 +1,36 @@
+# IntentClarify
+
+An installable Codex skill for resolving ambiguity without turning every request into a questionnaire.
+
+Many AI failures begin before implementation: a vague outcome, a missing identifier, contradictory constraints, or a decision that the user has not delegated. IntentClarify gives the assistant a compact decision process: inspect available evidence, act on safe delegated choices, ask focused questions only when necessary, and carry resolved intent through to verification.
+
+[中文说明](README.zh-CN.md) · [Skill instructions](clarify-intent/SKILL.md) · [Behavioral evaluation](evals/README.md)
+
+## Install
+
+Download or clone this repository, then copy the entire `clarify-intent` directory into your Codex user skills directory (normally `~/.codex/skills/`), or into a project-specific `.agents/skills/` directory supported by your Codex installation. Keep its `SKILL.md` and `agents/` directory together. If the destination already contains a skill with that name, review it before replacing anything.
+
+Reload Codex's skill list or start a new session, then invoke `$clarify-intent` explicitly or allow normal skill discovery to select it when applicable.
+
+Example:
+
+> Use $clarify-intent to help me turn this rough request into something actionable, and then complete it when possible: "Improve the team's report workflow."
+
+## What it changes
+
+| Uncertainty | Behavior |
+| --- | --- |
+| Routine delegated choice | Proceed with a suitable default. |
+| Discoverable fact | Inspect evidence before asking. |
+| Material intent gap | Ask a focused, low-friction question. |
+| Unknown exact identifier | Request the source rather than inventing a value. |
+| Conflicting requirements | Surface the conflict and request precedence. |
+| Missing authorization | Prepare safely, but do not perform the restricted action. |
+
+The skill does not guarantee correct model decisions, bypass host permissions, or replace a domain-specific specification. It needs no API key, runtime package, or network connection to load.
+
+## Validate
+
+Run `python -m unittest discover -s tests -v` from the repository root. These tests check the packaged skill and evaluation fixtures; they do not measure model behavior. Use the separate evaluation guide for behavioral testing in an agent session.
+
+MIT licensed. See [LICENSE](LICENSE).
