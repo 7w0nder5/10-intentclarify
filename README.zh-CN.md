@@ -4,7 +4,7 @@
 
 ## 安装与使用
 
-下载或克隆仓库，将完整的 `clarify-intent` 文件夹复制到 Codex 用户技能目录（通常为 `~/.codex/skills/`），或使用当前 Codex 支持的项目级 `.agents/skills/` 目录。保留 `SKILL.md` 与 `agents/` 的相对结构；若目标已有同名技能，先检查，不要直接覆盖。
+下载或克隆仓库，将完整的 `clarify-intent` 文件夹复制到用户级 `~/.agents/skills/`，或项目根目录下的 `.agents/skills/`。如果现有 Codex 安装仍使用旧版 `~/.codex/skills/`，以该安装实际扫描的目录为准。参见[官方技能发现说明](https://learn.chatgpt.com/docs/build-skills)。保留 `SKILL.md` 与 `agents/` 的相对结构；若目标已有同名技能，先检查，不要直接覆盖。
 
 重新加载技能或开启新会话，输入：
 

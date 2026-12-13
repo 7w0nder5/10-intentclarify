@@ -8,7 +8,7 @@ Many AI failures begin before implementation: a vague outcome, a missing identif
 
 ## Install
 
-Download or clone this repository, then copy the entire `clarify-intent` directory into your Codex user skills directory (normally `~/.codex/skills/`), or into a project-specific `.agents/skills/` directory supported by your Codex installation. Keep its `SKILL.md` and `agents/` directory together. If the destination already contains a skill with that name, review it before replacing anything.
+Download or clone this repository, then copy the entire `clarify-intent` directory into `~/.agents/skills/` for user-wide discovery, or into `.agents/skills/` at your project root. If your existing Codex installation uses the older `~/.codex/skills/` location, use the directory it actually scans. See the [official skill discovery documentation](https://learn.chatgpt.com/docs/build-skills). Keep its `SKILL.md` and `agents/` directory together. If the destination already contains a skill with that name, review it before replacing anything.
 
 Reload Codex's skill list or start a new session, then invoke `$clarify-intent` explicitly or allow normal skill discovery to select it when applicable.
 
