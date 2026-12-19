@@ -37,6 +37,8 @@ $clarify-intent 帮我梳理这个模糊需求，并在确认必要信息后继�
 
 ## 验证
 
+试试 `python evals/prompt.py batch-partial-blocker`。把输出交给新会话，观察它能否先完成有依据的两项配置变更，再向你索取缺失的那份记录。命令只输出请求和上下文，评分标准留给复核者。
+
 在仓库根目录执行 `python -m unittest discover -s tests -v`。自动测试检查发布结构和评估数据；实际模型行为通过 [评估指南](evals/README.md) 单独验证，不把结构测试误称为模型效果验证。
 
 [英文说明](README.md) · [技能文件](clarify-intent/SKILL.md) · [MIT 许可证](LICENSE)

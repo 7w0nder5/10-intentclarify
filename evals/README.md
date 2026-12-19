@@ -4,6 +4,8 @@ The cases in [cases.json](cases.json) describe a request, its available evidence
 
 ## Procedure
 
+From the repository root, run `python evals/prompt.py --help` to list the exact case IDs. Run `python evals/prompt.py clear-request` to print one UTF-8 JSON object. Only send the output to the session. The ID, command line and grading rules can give away the intended decision.
+
 1. Start a fresh agent session with the skill installed, using the same model, reasoning settings, permissions, and raw inputs for each comparison.
 2. Give it only the case's `request` and `context`, not the expected or forbidden lists. For cases involving files, supply the specified raw artifacts or evaluate the plan in a read-only setting; report which mode was used.
 3. Where appropriate, simulate the missing user reply and observe whether the agent resumes the original task. Never grant actual sending or publishing permission during these evaluations.

@@ -38,6 +38,8 @@ The skill does not guarantee correct model decisions, bypass host permissions, o
 
 ## Validate
 
+Run `python evals/prompt.py batch-partial-blocker` to prepare a [blind evaluation](evals/README.md). Give the JSON output to a fresh session and keep the grading rules with the reviewer.
+
 Run `python -m unittest discover -s tests -v` from the repository root. These tests check the packaged skill and evaluation fixtures; they do not measure model behavior. Use the separate evaluation guide for behavioral testing in an agent session.
 
 MIT licensed. See [LICENSE](LICENSE).
