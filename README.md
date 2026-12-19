@@ -1,10 +1,17 @@
 # IntentClarify
 
-An installable Codex skill for resolving ambiguity without turning every request into a questionnaire.
-
-Many AI failures begin before implementation: a vague outcome, a missing identifier, contradictory constraints, or a decision that the user has not delegated. IntentClarify gives the assistant a compact decision process: inspect available evidence, act on safe delegated choices, ask focused questions only when necessary, and carry resolved intent through to verification.
+IntentClarify is an installable Codex skill for requests with a missing exact fact, conflicting requirements, unclear scope, or unresolved authorization. It tells the assistant when to inspect available evidence, when to proceed with a delegated choice, and when one focused question is required.
 
 [中文说明](README.zh-CN.md) · [Skill instructions](clarify-intent/SKILL.md) · [Behavioral evaluation](evals/README.md)
+
+## Requests it handles
+
+- coding work that refers to an exact field, file, log, or configuration value;
+- writing tasks whose audience or acceptance criteria change the result;
+- requests that combine safe preparation with publishing, sending, deletion, or another restricted action;
+- follow-up messages that correct, narrow, or question work already in progress.
+
+The repository contains the skill instructions, the discoverable interface metadata, structural tests, and 16 behavioral evaluation cases. The evaluation cases are review fixtures, not an automated model score.
 
 ## Install
 

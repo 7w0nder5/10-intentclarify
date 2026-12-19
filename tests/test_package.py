@@ -8,6 +8,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "clarify-intent"
 
 
+def unique_object(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("duplicate JSON member")
+    return value
+
+
+def reject_constant(value):
+    raise ValueError(f"non-JSON constant: {value}")
+
+
 class PackageTests(unittest.TestCase):
     def test_skill_entrypoint(self):
         content = (SKILL / "SKILL.md").read_text(encoding="utf-8")
@@ -24,8 +35,22 @@ class PackageTests(unittest.TestCase):
         self.assertNotRegex(metadata["description"], r"[<>]")
         self.assertTrue(body.strip())
 
+    def test_consequential_clarification_rules_are_packaged(self):
+        content = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for rule in (
+            "A question about an earlier decision asks for an explanation",
+            "the exact target is a required fact",
+            "Previous approval applies only to the action, target, and scope",
+            "A status request or a question about work in progress does not cancel",
+        ):
+            self.assertIn(rule, content)
+
     def test_interface_invocation(self):
         interface = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        self.assertEqual(
+            [line.split(":", 1)[0] for line in interface.splitlines()],
+            ["interface", "  display_name", "  short_description", "  default_prompt"],
+        )
         for key in ("display_name", "short_description", "default_prompt"):
             match = re.search(rf'^  {key}: "([^"\n]+)"$', interface, re.MULTILINE)
             self.assertIsNotNone(match, key)
@@ -41,7 +66,11 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue((file.parent / url).is_file(), f"{file.name}: {url}")
 
     def test_evaluation_cases(self):
-        cases = json.loads((ROOT / "evals" / "cases.json").read_text(encoding="utf-8"))
+        cases = json.loads(
+            (ROOT / "evals" / "cases.json").read_text(encoding="utf-8"),
+            object_pairs_hook=unique_object,
+            parse_constant=reject_constant,
+        )
         self.assertIsInstance(cases, list)
         seen = set()
         for case in cases:
