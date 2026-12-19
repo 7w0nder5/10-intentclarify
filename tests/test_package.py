@@ -42,6 +42,7 @@ class PackageTests(unittest.TestCase):
             "the exact target is a required fact",
             "Previous approval applies only to the action, target, and scope",
             "A status request or a question about work in progress does not cancel",
+            "For a batch request, keep the exact requested items separate",
         ):
             self.assertIn(rule, content)
 

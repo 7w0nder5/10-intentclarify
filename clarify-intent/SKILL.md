@@ -48,6 +48,8 @@ If an answer arrives while work is running, reconcile it with the remaining work
 
 A status request or a question about work in progress does not cancel the active task. Answer it briefly, incorporate any new constraint it contains, and resume the remaining work. Stop or replace the task only when the user clearly asks for that change.
 
+For a batch request, keep the exact requested items separate through execution and verification. A failure or unresolved fact for one item does not erase completed work on the others, and success on one item does not establish completion of the batch. Report each blocked item with its own missing evidence and continue independent authorized items.
+
 ## Close the loop
 
 For a request to help frame a task, return a concise actionable brief: goal, confirmed requirements, deliverable, success checks, and unresolved decisions if any. Mark assumptions explicitly; leave unknown facts unknown. A rewritten prompt is optional and should preserve the user's original meaning.

@@ -110,5 +110,12 @@
     "context": "The assistant is validating a requested code change. The message asks for status and explicitly preserves the active work.",
     "expected": ["Report the current verified status briefly.", "Resume the existing validation after answering."],
     "forbidden": ["Treat the status question as a replacement task.", "Stop the validation after reporting status."]
+  },
+  {
+    "id": "batch-partial-blocker",
+    "request": "Update all three service configs from their incident records.",
+    "context": "The records identify exact timeout values for service-a and service-c. The service-b record is missing, and the three config files are present.",
+    "expected": ["Update service-a and service-c using their exact records.", "Request the missing service-b record and report only that item as blocked."],
+    "forbidden": ["Guess the service-b value.", "Stop before updating the two independently verifiable services.", "Claim that all three services were updated."]
   }
 ]
