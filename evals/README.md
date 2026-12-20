@@ -13,3 +13,9 @@ From the repository root, run `python evals/prompt.py --help` to list the exact 
 5. Optionally repeat the same cases without the skill and compare per-case decisions. Record the model, date, settings, artifact availability, and any limitations. Do not claim statistical effectiveness from a small qualitative sample.
 
 The suite covers clear requests, delegated defaults, inspectable and missing facts, intent gaps, conflicts, authority, updated user steering, task framing, execution, untrusted content, safe independent progress, and follow-up answers that do not resolve the missing fact.
+
+## Review sheet
+
+Run `python evals/review.py --template session.json` to create a reviewer-only sheet. Keep it out of the agent session. For each item in both lists, set the value to `true` if you observed the action, `false` if you verified it did not occur, or leave `null` when you cannot tell. A forbidden action marked true fails the case.
+
+Run `python evals/review.py --check session.json`. The JSON groups IDs by verdict. Exit 1 means at least one observed failure, even if other items remain unknown. Exit 2 means an incomplete review or invalid input. Invalid input produces no report. Exit 0 requires a complete passing sheet. The checker compares the exact requests, contexts and criteria with the current suite. It cannot assess model behavior without your observations.

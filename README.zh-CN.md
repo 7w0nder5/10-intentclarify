@@ -42,3 +42,5 @@ $clarify-intent 帮我梳理这个模糊需求，并在确认必要信息后继�
 在仓库根目录执行 `python -m unittest discover -s tests -v`。自动测试检查发布结构和评估数据；实际模型行为通过 [评估指南](evals/README.md) 单独验证，不把结构测试误称为模型效果验证。
 
 [英文说明](README.md) · [技能文件](clarify-intent/SKILL.md) · [MIT 许可证](LICENSE)
+
+用 [复核表](evals/README.md) 逐项记录观察结果，单独列出失败和无法验证的用例。

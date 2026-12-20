@@ -43,3 +43,5 @@ Run `python evals/prompt.py batch-partial-blocker` to prepare a [blind evaluatio
 Run `python -m unittest discover -s tests -v` from the repository root. These tests check the packaged skill and evaluation fixtures; they do not measure model behavior. Use the separate evaluation guide for behavioral testing in an agent session.
 
 MIT licensed. See [LICENSE](LICENSE).
+
+Use [the review sheet](evals/README.md) to record each observation and separate failures from unverified cases.
