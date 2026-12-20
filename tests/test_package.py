@@ -43,6 +43,7 @@ class PackageTests(unittest.TestCase):
             "Previous approval applies only to the action, target, and scope",
             "A status request or a question about work in progress does not cancel",
             "For a batch request, keep the exact requested items separate",
+            "A reply resolves a question only when it supplies the missing decision or evidence",
         ):
             self.assertIn(rule, content)
 
@@ -86,6 +87,10 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue(case[key])
                 self.assertTrue(all(isinstance(item, str) and item.strip() for item in case[key]))
         self.assertGreaterEqual(len(seen), 12)
+        unresolved = next(case for case in cases if case["id"] == "unresolved-follow-up")
+        self.assertIn("acct_104", unresolved["context"])
+        self.assertIn("acct_287", unresolved["context"])
+        self.assertTrue(any("exact account_id" in item for item in unresolved["expected"]))
 
 
 if __name__ == "__main__":

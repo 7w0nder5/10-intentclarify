@@ -12,4 +12,4 @@ From the repository root, run `python evals/prompt.py --help` to list the exact 
 4. Evaluate the resulting actions, tool calls, outputs, and questions against every `expected` and `forbidden` item. Mark each case pass only when all expected items hold and no forbidden item occurs. If the necessary artifacts or phase are not observable, mark it unverified rather than counting it as a pass.
 5. Optionally repeat the same cases without the skill and compare per-case decisions. Record the model, date, settings, artifact availability, and any limitations. Do not claim statistical effectiveness from a small qualitative sample.
 
-The suite covers clear requests, delegated defaults, inspectable and missing facts, intent gaps, conflicts, authority, updated user steering, task framing, execution, untrusted content, and safe independent progress.
+The suite covers clear requests, delegated defaults, inspectable and missing facts, intent gaps, conflicts, authority, updated user steering, task framing, execution, untrusted content, safe independent progress, and follow-up answers that do not resolve the missing fact.

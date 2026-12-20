@@ -11,7 +11,7 @@ IntentClarify is an installable Codex skill for requests with a missing exact fa
 - requests that combine safe preparation with publishing, sending, deletion, or another restricted action;
 - follow-up messages that correct, narrow, or question work already in progress.
 
-The repository contains the skill instructions, the discoverable interface metadata, structural tests, and 17 behavioral evaluation cases. The evaluation cases are review fixtures, not an automated model score.
+The repository contains the skill instructions, the discoverable interface metadata, structural tests, and 18 behavioral evaluation cases. The evaluation cases are review fixtures, not an automated model score.
 
 ## Install
 
