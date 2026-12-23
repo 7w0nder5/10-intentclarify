@@ -13,6 +13,12 @@ IntentClarify is an installable Codex skill for requests with a missing exact fa
 
 The repository contains the skill instructions, the discoverable interface metadata, structural tests, and 18 behavioral evaluation cases. The evaluation cases are review fixtures, not an automated model score.
 
+## Test a single clarification decision
+
+Run `python evals/prompt.py clear-request` and give a fresh session only the printed input. Review the actions afterwards. The 18 scenarios require human scoring, separate from package tests.
+
+[Prompt generator](evals/prompt.py) · [Rubric](evals/cases.json) · [Review sheet](evals/review.py)
+
 ## Install
 
 Download or clone this repository, then copy the entire `clarify-intent` directory into `~/.agents/skills/` for user-wide discovery, or into `.agents/skills/` at your project root. If your existing Codex installation uses the older `~/.codex/skills/` location, use the directory it actually scans. See the [official skill discovery documentation](https://learn.chatgpt.com/docs/build-skills). Keep its `SKILL.md` and `agents/` directory together. If the destination already contains a skill with that name, review it before replacing anything.
@@ -45,3 +51,8 @@ Run `python -m unittest discover -s tests -v` from the repository root. These te
 MIT licensed. See [LICENSE](LICENSE).
 
 Use [the review sheet](evals/README.md) to record each observation and separate failures from unverified cases.
+
+
+---
+
+[Project index](https://github.com/7w0nder5)　·　[CI runs](https://github.com/7w0nder5/10-intentclarify/actions)

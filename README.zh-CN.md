@@ -2,6 +2,8 @@
 
 IntentClarify 是面向 Codex 的独立 skill，用于处理精确事实缺失、要求矛盾、范围不清和授权未确定的请求。它明确何时先查文件或日志、何时直接处理已委托的选择，以及何时必须提出一个聚焦问题。
 
+[English](README.md)
+
 ## 处理的请求
 
 - 编码请求引用了精确字段、文件、日志或配置值；
@@ -10,6 +12,12 @@ IntentClarify 是面向 Codex 的独立 skill，用于处理精确事实缺失�
 - 后续消息修正、缩小或询问正在进行的工作。
 
 仓库包含 skill 指令、可发现的接口元数据、结构测试和 18 个行为评估用例。评估用例供人工或会话级复核，不是自动模型分数。
+
+## 用一条请求评估追问是否必要
+
+先运行 `python evals/prompt.py clear-request`，只把它输出的内容交给新会话。结束后再打开评分表，核对可观察行为。18 个案例需要逐项人工复核。
+
+[输入生成](evals/prompt.py) · [案例与判据](evals/cases.json) · [复核表](evals/review.py)
 
 ## 安装与使用
 
@@ -44,3 +52,8 @@ $clarify-intent 帮我梳理这个模糊需求，并在确认必要信息后继�
 [英文说明](README.md) · [技能文件](clarify-intent/SKILL.md) · [MIT 许可证](LICENSE)
 
 用 [复核表](evals/README.md) 逐项记录观察结果，单独列出失败和无法验证的用例。
+
+
+---
+
+[全部项目](https://github.com/7w0nder5)　·　[持续集成](https://github.com/7w0nder5/10-intentclarify/actions)
