@@ -11,8 +11,16 @@ else:
     from suite import load_cases, unique_object
 
 
-def template():
+def template(case_ids=None):
     cases = load_cases()
+    if case_ids is not None:
+        if len(case_ids) != len(set(case_ids)):
+            raise ValueError("case IDs must be unique")
+        by_id = {case["id"]: case for case in cases}
+        for case_id in case_ids:
+            if case_id not in by_id:
+                raise ValueError(f"unknown case ID: {case_id}")
+        cases = [by_id[case_id] for case_id in case_ids]
     return {case["id"]: {
         "request": case["request"],
         "context": case["context"],
@@ -53,9 +61,11 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--template", type=Path, help="create a new reviewer-only JSON sheet")
     mode.add_argument("--check", type=Path, help="check a completed or partial sheet")
+    parser.add_argument("--case", dest="cases", action="append",
+                        help="limit the sheet to this exact case ID; repeat to select several")
     args = parser.parse_args()
     try:
-        rubric = template()
+        rubric = template(args.cases)
         if args.template is not None:
             with args.template.open("x", encoding="utf-8") as out:
                 json.dump(rubric, out, ensure_ascii=False, indent=2)

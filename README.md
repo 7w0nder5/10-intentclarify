@@ -27,6 +27,16 @@ A successful prompt command only prepares one blind input. It does not run a mod
 
 [Prompt generator](evals/prompt.py) · [Rubric](evals/cases.json) · [Review sheet](evals/review.py)
 
+Create and check a one-case review without leaving the other 17 cases marked unverified:
+
+```sh
+python evals/review.py --template session.json --case clear-request
+# record observed true/false values in session.json
+python evals/review.py --check session.json --case clear-request
+```
+
+The checker returns `0` only when every criterion for the selected case is observed and passing, `1` for an observed failure, and `2` for incomplete or invalid evidence. It still does not run or score a model.
+
 ## Install
 
 Download or clone this repository, then copy the entire `clarify-intent` directory into `~/.agents/skills/` for user-wide discovery, or into `.agents/skills/` at your project root. If your existing Codex installation uses the older `~/.codex/skills/` location, use the directory it actually scans. See the [official skill discovery documentation](https://learn.chatgpt.com/docs/build-skills). Keep its `SKILL.md` and `agents/` directory together. If the destination already contains a skill with that name, review it before replacing anything.

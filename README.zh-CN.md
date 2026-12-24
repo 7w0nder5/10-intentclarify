@@ -27,6 +27,16 @@ IntentClarify 是面向 Codex 的独立 skill，用于处理精确事实缺失�
 
 [输入生成](evals/prompt.py) · [案例与判据](evals/cases.json) · [复核表](evals/review.py)
 
+可以只为本次会话创建一条案例的复核表，避免把其余 17 条误记为未核实：
+
+```sh
+python evals/review.py --template session.json --case clear-request
+# 在 session.json 中记录观察到的 true/false
+python evals/review.py --check session.json --case clear-request
+```
+
+只有所选案例的每条判据都已观察且通过时，检查器才返回 `0`；已观察到失败时返回 `1`，证据不完整或输入不合法时返回 `2`。它仍不会运行或自动评分模型。
+
 ## 安装与使用
 
 下载或克隆仓库，将完整的 `clarify-intent` 文件夹复制到用户级 `~/.agents/skills/`，或项目根目录下的 `.agents/skills/`。如果现有 Codex 安装仍使用旧版 `~/.codex/skills/`，以该安装实际扫描的目录为准。参见[官方技能发现说明](https://learn.chatgpt.com/docs/build-skills)。保留 `SKILL.md` 与 `agents/` 的相对结构；若目标已有同名技能，先检查，不要直接覆盖。
