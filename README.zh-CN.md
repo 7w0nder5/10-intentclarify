@@ -17,6 +17,14 @@ IntentClarify 是面向 Codex 的独立 skill，用于处理精确事实缺失�
 
 先运行 `python evals/prompt.py clear-request`，只把它输出的内容交给新会话。结束后再打开评分表，核对可观察行为。18 个案例需要逐项人工复核。
 
+命令只输出请求和已有上下文，不包含评分规则：
+
+```json
+{"request": "Translate this sentence into English: 会议推迟到周五。", "context": "All necessary text is supplied; no other constraints apply."}
+```
+
+命令成功只代表一份盲测输入已经生成，不代表模型已运行，也不能证明 skill 作出了正确决策。
+
 [输入生成](evals/prompt.py) · [案例与判据](evals/cases.json) · [复核表](evals/review.py)
 
 ## 安装与使用
@@ -46,6 +54,8 @@ $clarify-intent 帮我梳理这个模糊需求，并在确认必要信息后继�
 ## 验证
 
 试试 `python evals/prompt.py batch-partial-blocker`。把输出交给新会话，观察它能否先完成有依据的两项配置变更，再向你索取缺失的那份记录。命令只输出请求和上下文，评分标准留给复核者。
+
+生成输入 JSON、复核表或复核报告前，命令会先校验完整案例集。数据格式损坏或案例 ID 重复时，命令以状态码 2 退出并在标准错误中说明原因，避免同一 ID 的输入与复核表静默采用不同案例定义。
 
 在仓库根目录执行 `python -m unittest discover -s tests -v`。自动测试检查发布结构和评估数据；实际模型行为通过 [评估指南](evals/README.md) 单独验证，不把结构测试误称为模型效果验证。
 

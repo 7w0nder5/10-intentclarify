@@ -5,17 +5,14 @@ import json
 from pathlib import Path
 import sys
 
-
-def unique(pairs):
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("duplicate JSON member")
-    return obj
+if __package__:
+    from .suite import load_cases, unique_object
+else:
+    from suite import load_cases, unique_object
 
 
 def template():
-    cases = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf-8"),
-                       object_pairs_hook=unique)
+    cases = load_cases()
     return {case["id"]: {
         "request": case["request"],
         "context": case["context"],
@@ -64,7 +61,7 @@ def main():
                 json.dump(rubric, out, ensure_ascii=False, indent=2)
                 out.write("\n")
             return 0
-        sheet = json.loads(args.check.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        sheet = json.loads(args.check.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         results = summarize(sheet, rubric)
     except (OSError, ValueError, RecursionError) as exc:
         print(f"review: {exc}", file=sys.stderr)

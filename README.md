@@ -17,6 +17,14 @@ The repository contains the skill instructions, the discoverable interface metad
 
 Run `python evals/prompt.py clear-request` and give a fresh session only the printed input. Review the actions afterwards. The 18 scenarios require human scoring, separate from package tests.
 
+The command prints the request and available context, but not the grading rules:
+
+```json
+{"request": "Translate this sentence into English: 会议推迟到周五。", "context": "All necessary text is supplied; no other constraints apply."}
+```
+
+A successful prompt command only prepares one blind input. It does not run a model or establish that the skill made the right decision.
+
 [Prompt generator](evals/prompt.py) · [Rubric](evals/cases.json) · [Review sheet](evals/review.py)
 
 ## Install
@@ -45,6 +53,8 @@ The skill does not guarantee correct model decisions, bypass host permissions, o
 ## Validate
 
 Run `python evals/prompt.py batch-partial-blocker` to prepare a [blind evaluation](evals/README.md). Give the JSON output to a fresh session and keep the grading rules with the reviewer.
+
+Before producing prompt JSON, a review sheet, or a review report, the commands validate the whole case suite and exit with status 2 on malformed data or duplicate case IDs. This prevents a prompt and its review sheet from silently using different case definitions.
 
 Run `python -m unittest discover -s tests -v` from the repository root. These tests check the packaged skill and evaluation fixtures; they do not measure model behavior. Use the separate evaluation guide for behavioral testing in an agent session.
 
